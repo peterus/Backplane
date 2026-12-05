@@ -60,6 +60,7 @@ jobs:
     permissions:
       contents: write
       actions: read
+      id-token: write  # release.yml's build job asks for it (Azure Trusted Signing); a called workflow gets no more than this grants
   prune:
     needs: release
     runs-on: ubuntu-latest
